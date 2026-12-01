@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.6.7](https://github.com/taikoxyz/simple-taiko-node/compare/v2.6.6...v2.6.7) (2026-12-01)
+
+
+### Chores
+
+* **docker:** bump node images for mainnet and Hoodi ([#477](https://github.com/taikoxyz/simple-taiko-node/issues/477)) ([3bc1316](https://github.com/taikoxyz/simple-taiko-node/commit/3bc13160056b009eb41a2b3afd6a5bc464a70716))
+
 ## [2.6.6](https://github.com/taikoxyz/simple-taiko-node/compare/v2.6.5...v2.6.6) (2026-11-06)
 
 
