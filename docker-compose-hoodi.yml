@@ -19,9 +19,9 @@ services:
         aliases:
           - l2_execution_engine
     ports:
-      - "${PORT_L2_EXECUTION_ENGINE_METRICS}:6060"
-      - "${PORT_L2_EXECUTION_ENGINE_HTTP}:8545"
-      - "${PORT_L2_EXECUTION_ENGINE_WS}:8546"
+      - "${MONITORING_BIND_ADDR:-127.0.0.1}:${PORT_L2_EXECUTION_ENGINE_METRICS}:6060"
+      - "${RPC_BIND_ADDR:-127.0.0.1}:${PORT_L2_EXECUTION_ENGINE_HTTP}:8545"
+      - "${RPC_BIND_ADDR:-127.0.0.1}:${PORT_L2_EXECUTION_ENGINE_WS}:8546"
       - "${PORT_L2_EXECUTION_ENGINE_DISCOVERY}:${PORT_L2_EXECUTION_ENGINE_DISCOVERY}"
       - "${PORT_L2_EXECUTION_ENGINE_DISCOVERY}:${PORT_L2_EXECUTION_ENGINE_DISCOVERY}/udp"
     entrypoint:
@@ -70,9 +70,9 @@ services:
         aliases:
           - l2_execution_engine
     ports:
-      - "${PORT_L2_EXECUTION_ENGINE_METRICS}:6060"
-      - "${PORT_L2_EXECUTION_ENGINE_HTTP}:8545"
-      - "${PORT_L2_EXECUTION_ENGINE_WS}:8546"
+      - "${MONITORING_BIND_ADDR:-127.0.0.1}:${PORT_L2_EXECUTION_ENGINE_METRICS}:6060"
+      - "${RPC_BIND_ADDR:-127.0.0.1}:${PORT_L2_EXECUTION_ENGINE_HTTP}:8545"
+      - "${RPC_BIND_ADDR:-127.0.0.1}:${PORT_L2_EXECUTION_ENGINE_WS}:8546"
       - "${PORT_L2_EXECUTION_ENGINE_P2P}:${PORT_L2_EXECUTION_ENGINE_P2P}"
       - "${PORT_L2_EXECUTION_ENGINE_P2P}:${PORT_L2_EXECUTION_ENGINE_P2P}/udp"
     command: |
@@ -88,11 +88,11 @@ services:
       --authrpc.addr "0.0.0.0"
       --authrpc.vhosts "*"
       --http
-      --http.api debug,eth,net,web3,txpool,taiko
+      --http.api eth,net,web3,txpool,taiko
       --http.addr "0.0.0.0"
       --http.vhosts "*"
       --ws
-      --ws.api debug,eth,net,web3,txpool,taiko
+      --ws.api eth,net,web3,txpool,taiko
       --ws.addr "0.0.0.0"
       --ws.origins "*"
       --gpo.ignoreprice "25000000"
@@ -132,7 +132,7 @@ services:
     image: prom/prometheus:latest
     restart: unless-stopped
     ports:
-      - ${PORT_PROMETHEUS}:9090
+      - "${MONITORING_BIND_ADDR:-127.0.0.1}:${PORT_PROMETHEUS}:9090"
     depends_on:
       - taiko_client_driver
     volumes:
@@ -150,7 +150,7 @@ services:
     image: grafana/grafana:latest
     restart: unless-stopped
     ports:
-      - ${PORT_GRAFANA}:3000
+      - "${MONITORING_BIND_ADDR:-127.0.0.1}:${PORT_GRAFANA}:3000"
     depends_on:
       - taiko_client_driver
       - prometheus
