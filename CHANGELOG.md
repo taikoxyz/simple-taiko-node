@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.6.8](https://github.com/taikoxyz/simple-taiko-node/compare/v2.6.7...v2.6.8) (2026-12-24)
+
+
+### Chores
+
+* **docker:** bind RPC and monitoring ports to localhost by default ([#479](https://github.com/taikoxyz/simple-taiko-node/issues/479)) ([dfa71a9](https://github.com/taikoxyz/simple-taiko-node/commit/dfa71a9d2236f035c717734e9b026b14ac69087b))
+
+
+### Workflow
+
+* **repo:** use the shared AI review ([#481](https://github.com/taikoxyz/simple-taiko-node/issues/481)) ([b49ce61](https://github.com/taikoxyz/simple-taiko-node/commit/b49ce61d890049604a4593a670ff474db2670117))
+
 ## [2.6.7](https://github.com/taikoxyz/simple-taiko-node/compare/v2.6.6...v2.6.7) (2026-12-01)
 
 
